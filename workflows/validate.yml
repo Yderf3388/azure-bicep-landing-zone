@@ -1,0 +1,29 @@
+name: validate
+on:
+  pull_request:
+    branches: [main]
+    paths: ['infra/**', '.github/workflows/**']
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bicep build + lint
+        run: |
+          az bicep install
+          az bicep build --file infra/main.bicep
+          az bicep lint --file infra/main.bicep
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: What-if preview
+        run: |
+          az deployment group what-if \
+            --resource-group rg-lab-weu \
+            --template-file infra/main.bicep \
+            --parameters infra/main.bicepparam
