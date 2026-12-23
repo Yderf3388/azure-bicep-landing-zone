@@ -2,7 +2,7 @@
 
 ```bash
 REPO="Yderf3388/azure-bicep-landing-zone"
-RG="rg-lab-weu"; LOC="westeurope"
+RG="rg-lab-neu"; LOC="northeurope"
 SUB=$(az account show --query id -o tsv)
 TENANT=$(az account show --query tenantId -o tsv)
 
