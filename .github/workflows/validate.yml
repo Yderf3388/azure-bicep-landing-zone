@@ -24,6 +24,6 @@ jobs:
       - name: What-if preview
         run: |
           az deployment group what-if \
-            --resource-group rg-lab-weu \
+            --resource-group rg-lab-neu \
             --template-file infra/main.bicep \
             --parameters infra/main.bicepparam
