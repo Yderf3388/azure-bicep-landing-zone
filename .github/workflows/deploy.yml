@@ -21,7 +21,7 @@ jobs:
       - name: Deploy
         run: |
           az deployment group create \
-            --resource-group rg-lab-weu \
+            --resource-group rg-lab-neu \
             --name lz-${{ github.run_number }} \
             --template-file infra/main.bicep \
             --parameters infra/main.bicepparam
